@@ -12,7 +12,7 @@ const MOVES = [
 ]
 const EMPTY_SCENES = []
 
-function Scene({ scene, n, paused }) {
+function Scene({ scene, n, paused, memories }) {
   const reduce = useReducedMotion()
   const video = useRef(null)
   useEffect(() => {
@@ -52,6 +52,7 @@ export default function LoveFilm({ audio, onClose }) {
   const [muted, setMuted] = useState(false)
   const [done, setDone] = useState(false)
   const root = useRef(null)
+  const pausedForVisibility = useRef(false)
   const scenes = Array.isArray(film.scenes) ? film.scenes : EMPTY_SCENES
   const scene = scenes[index] || { words: '', seconds: 1 }
 
@@ -60,7 +61,17 @@ export default function LoveFilm({ audio, onClose }) {
     document.documentElement.style.overflow = 'hidden'
     root.current.focus()
     const key = (e) => e.key === 'Escape' && onClose(false)
-    const hidden = () => document.hidden && setPaused(true)
+    const hidden = () => {
+      if (document.hidden) {
+        setPaused((currentlyPaused) => {
+          if (!currentlyPaused) pausedForVisibility.current = true
+          return true
+        })
+      } else if (pausedForVisibility.current) {
+        pausedForVisibility.current = false
+        setPaused(false)
+      }
+    }
     window.addEventListener('keydown', key)
     document.addEventListener('visibilitychange', hidden)
     return () => {
@@ -110,7 +121,7 @@ export default function LoveFilm({ audio, onClose }) {
         <AnimatePresence>
           <motion.div key={index} className="absolute inset-0 overflow-hidden"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.1 }}>
-            <Scene scene={scene} n={index} paused={paused} />
+            <Scene scene={scene} n={index} paused={paused} memories={memories} />
           </motion.div>
         </AnimatePresence>
         {(done || scene.words) && <FloatingHearts count={8} />}
