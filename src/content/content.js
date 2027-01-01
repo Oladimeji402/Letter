@@ -15,12 +15,14 @@ import memoryVideo3 from '../assets/media/memory-video-3.mp4'
 import memoryVideo4 from '../assets/media/memory-video-4.mp4'
 import memoryVideo5 from '../assets/media/memory-video-5.mp4'
 import memoryVideo6 from '../assets/media/memory-video-6.mp4'
+import memoryVideo7 from '../assets/media/memory-video-7.mp4'
 import memoryVideoPoster1 from '../assets/media/memory-video-1-poster.jpg'
 import memoryVideoPoster2 from '../assets/media/memory-video-2-poster.jpg'
 import memoryVideoPoster3 from '../assets/media/memory-video-3-poster.jpg'
 import memoryVideoPoster4 from '../assets/media/memory-video-4-poster.jpg'
 import memoryVideoPoster5 from '../assets/media/memory-video-5-poster.jpg'
 import memoryVideoPoster6 from '../assets/media/memory-video-6-poster.jpg'
+import memoryVideoPoster7 from '../assets/media/memory-video-7-poster.jpg'
 
 import music from '../assets/media/music.mp3'
 
@@ -67,13 +69,14 @@ export const memories = {
     { src: memoryVideo4, poster: memoryVideoPoster4, caption: 'One more little memory', date: 'Add the date' },
     { src: memoryVideo5, poster: memoryVideoPoster5, caption: 'A night together', date: 'Add the date' },
     { src: memoryVideo6, poster: memoryVideoPoster6, caption: 'Just being silly', date: 'Add the date' },
+    { src: memoryVideo7, poster: memoryVideoPoster7, caption: 'The moment it all became clear', date: 'Add the date' },
   ],
   timelineTitle: 'How we got here',
   // `photo` is the position in the list above (0 = first). Remove it for no picture link.
   timeline: [
     { date: 'September 22, 2025', title: 'WE MET', text: "It all started one beautiful night when your friend introduced us to each other. I honestly had no idea that such a simple introduction would become the beginning of something so special. I didn't know what the future had planned for us, but I'm grateful that our paths crossed that night. What started as a random introduction slowly became a connection I never expected, and eventually, someone I couldn't imagine my days without.", photo: 4 },
     { date: 'October 17, 2026', title: 'Our first proper date', text: 'I still remember the little moments we shared that day. Being around you, talking and laughing made everything feel so special. It wasn\'t about where we went or what we did; it was simply about spending time with you. I honestly wished the moment could last a little longer.', photo: 5 },
-    { date: 'September', title: 'When I knew', text: 'I think I knew you were becoming someone special to me when I started realising how much your presence meant in my life. It wasn’t just about the conversations or the beautiful moments we shared; it was the way you made me smile without even trying. Somewhere along the way, you became more than just a girl I liked. You became someone I genuinely wanted in my future, someone worth loving, choosing and holding on to. ❤️', photo: 2 },
+    { date: 'September', title: 'When I knew', text: 'I think I knew you were becoming someone special to me when I started realising how much your presence meant in my life. It wasn’t just about the conversations or the beautiful moments we shared; it was the way you made me smile without even trying. Somewhere along the way, you became more than just a girl I liked. You became someone I genuinely wanted in my future, someone worth loving, choosing and holding on to. ❤️', photo: 2, video: 6 },
     { date: '1 January 2027', title: 'A new year, still us', text: 'And the next page is blank on purpose.', photo: 3 },
   ],
 }
