@@ -39,7 +39,7 @@ function Fields({ value, path = [], onChange }) {
   </div>
   if (value && typeof value === 'object') return <div className="space-y-3">{Object.entries(value).map(([key, item]) => <label className="block" key={key}>
     <span className="mb-1 block text-sm text-burgundy/80">{labelOf(key)}</span>
-    {typeof item === 'string' ? (item.length > 95 || ['text','message','paragraph'].some((x) => key.toLowerCase().includes(x)) ? <textarea value={item} rows={3} onChange={(e) => onChange([...path, key], e.target.value)} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> : <input value={item} onChange={(e) => onChange([...path, key], e.target.value)} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> ) : typeof item === 'number' ? <input type="number" step="any" value={item} onChange={(e) => onChange([...path, key], Number(e.target.value))} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> : <Fields value={item} path={[...path, key]} onChange={onChange}/>}
+    {typeof item === 'string' ? (item.length > 95 || ['text','message','paragraph'].some((x) => key.toLowerCase().includes(x)) ? <textarea value={item} rows={3} onChange={(e) => onChange([...path, key], e.target.value)} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> : <input value={item} onChange={(e) => onChange([...path, key], e.target.value)} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> ) : typeof item === 'number' ? <input type="number" step="any" value={item} onChange={(e) => onChange([...path, key], Number(e.target.value))} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/> : typeof item === 'boolean' ? <input type="checkbox" checked={item} onChange={(e) => onChange([...path, key], e.target.checked)} className="h-5 w-5 accent-burgundy"/> : <Fields value={item} path={[...path, key]} onChange={onChange}/>}
   </label>)}</div>
   return <input value={value ?? ''} onChange={(e) => onChange(path, e.target.value)} className="w-full rounded-lg border border-burgundy/20 bg-white/80 px-3 py-2"/>
 }
@@ -145,7 +145,7 @@ export default function LetterEditor({ create = false, id: propId }) {
       const pathname = `love-letters/${id}/media/${kind}-${slot}-${crypto.randomUUID()}.${ext}`
       const blob = await upload(pathname, readyFile, { access: 'public', handleUploadUrl: '/api/upload', clientPayload: JSON.stringify({ id, kind, credential: auth, editToken: ownerToken }), onUploadProgress: ({ percentage }) => setProgress(Math.round(percentage)) })
       if (kind === 'photo') setAt(['memories','photos'], replaceIndex < 0 ? [...photos, { src: blob.url, alt: '', caption: '', date: '' }] : photos.map((item, i) => i === replaceIndex ? { ...item, src: blob.url } : item))
-      if (kind === 'video') setAt(['memories','videos'], replaceIndex < 0 ? [...videos, { src: blob.url, poster: '', caption: '', date: '' }] : videos.map((item, i) => i === replaceIndex ? { ...item, src: blob.url } : item))
+      if (kind === 'video') setAt(['memories','videos'], replaceIndex < 0 ? [...videos, { src: blob.url, poster: '', caption: '', date: '', muted: true }] : videos.map((item, i) => i === replaceIndex ? { ...item, src: blob.url } : item))
       if (kind === 'song') setAt(['film','music'], blob.url)
     } catch (err) { setError(err.message || 'Upload failed. Check the file and your connection, then try again.') }
     finally { setUploading(''); setProgress(0) }

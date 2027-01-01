@@ -34,7 +34,7 @@ function Scene({ scene, n, paused, memories }) {
           initial={reduce ? false : from} animate={reduce ? undefined : to}
           transition={{ duration: scene.seconds + 1, ease: 'linear' }} />
       )}
-      {clip && <video ref={video} src={clip.src} poster={clip.poster} muted playsInline loop autoPlay className="h-full w-full object-cover" />}
+      {clip && <video ref={video} src={clip.src} poster={clip.poster} muted={clip.muted ?? true} playsInline loop autoPlay className="h-full w-full object-cover" />}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(transparent 50%, rgba(20,4,10,.88))' }} />
       <motion.p className="absolute inset-x-0 bottom-8 text-balance px-6 text-center font-hand text-4xl leading-snug text-cream"
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 1.2 }}>

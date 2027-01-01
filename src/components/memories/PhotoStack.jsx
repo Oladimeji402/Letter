@@ -22,7 +22,7 @@ export default function PhotoStack({ photos = [], index, setIndex }) {
             <img src={p.src} alt={p.alt} width="800" height="900" draggable="false" decoding="async" className="block aspect-[8/9] w-full object-cover" />
             <figcaption className="px-1 pt-3 text-center font-hand text-wine">
               <span className="block text-2xl leading-tight">{p.caption}</span>
-              <span className="text-lg text-burgundy/70">{p.date}</span>
+              {p.date && <span className="text-lg text-burgundy/70">{p.date}</span>}
             </figcaption>
           </motion.figure>
         </AnimatePresence>

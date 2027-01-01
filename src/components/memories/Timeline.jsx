@@ -8,7 +8,7 @@ export default function Timeline({ title, items, onShow, onShowVideo }) {
         {items.map((t) => (
           <li key={t.title} className="relative mb-9 last:mb-0">
             <Heart aria-hidden size={18} className="absolute -left-[38px] top-1 fill-rose text-rose" />
-            <p className="font-hand text-xl text-burgundy/80">{t.date}</p>
+            {t.date && <p className="font-hand text-xl text-burgundy/80">{t.date}</p>}
             <p className="text-2xl font-semibold">{t.title}</p>
             <p>{t.text}</p>
             {t.photo !== undefined && (
