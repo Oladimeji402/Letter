@@ -32,7 +32,7 @@ The Blob SDK provides direct browser uploads through `/api/upload`, so the video
 - Default words and media stay in `src/content/content.js`.
 - Story components read content from `ContentContext`; routes can provide a published letter instead of the default.
 - The browser editor saves its current draft in local storage on that device. Uploads are still sent to Blob as soon as they are selected.
-- Media limits: 8 photos (converted to max-1200px WebP in the browser), 2 MP4 videos up to 30 MB each, and 1 MP3 or M4A song up to 8 MB.
+- Media limits: 8 photos (converted to max-1200px WebP in the browser), 8 MP4 videos up to 30 MB each, and 1 MP3 or M4A song up to 8 MB.
 - Each edit creates a new immutable JSON revision. The read endpoint resolves the newest revision with `no-store`, avoiding stale CDN copies. The private edit URL contains the only plaintext edit token; keep it safe.
 - Deleting a letter removes all its revision and media blobs.
 

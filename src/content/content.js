@@ -3,12 +3,24 @@
 //  To swap a photo or video, overwrite the file in
 //  src/assets/media/ using the same name (or change the import).
 // ─────────────────────────────────────────────────────────────
-import photo1 from '../assets/media/photo-1.webp'
-import photo2 from '../assets/media/photo-2.webp'
-import photo3 from '../assets/media/photo-3.webp'
-import photo4 from '../assets/media/photo-4.webp'
-import video1 from '../assets/media/video-1.mp4'
-import videoPoster from '../assets/media/video-poster.webp'
+import memoryPhoto1 from '../assets/media/memory-photo-1.jpg'
+import memoryPhoto2 from '../assets/media/memory-photo-2.jpg'
+import memoryPhoto3 from '../assets/media/memory-photo-3.jpg'
+import memoryPhoto4 from '../assets/media/memory-photo-4.jpg'
+import memoryPhoto5 from '../assets/media/memory-photo-5.jpg'
+import memoryPhoto6 from '../assets/media/memory-photo-6.jpg'
+import memoryVideo1 from '../assets/media/memory-video-1.mp4'
+import memoryVideo2 from '../assets/media/memory-video-2.mp4'
+import memoryVideo3 from '../assets/media/memory-video-3.mp4'
+import memoryVideo4 from '../assets/media/memory-video-4.mp4'
+import memoryVideo5 from '../assets/media/memory-video-5.mp4'
+import memoryVideo6 from '../assets/media/memory-video-6.mp4'
+import memoryVideoPoster1 from '../assets/media/memory-video-1-poster.jpg'
+import memoryVideoPoster2 from '../assets/media/memory-video-2-poster.jpg'
+import memoryVideoPoster3 from '../assets/media/memory-video-3-poster.jpg'
+import memoryVideoPoster4 from '../assets/media/memory-video-4-poster.jpg'
+import memoryVideoPoster5 from '../assets/media/memory-video-5-poster.jpg'
+import memoryVideoPoster6 from '../assets/media/memory-video-6-poster.jpg'
 
 import music from '../assets/media/music.mp3'
 
@@ -41,18 +53,27 @@ export const memories = {
   title: 'Our memories',
   intro: 'Swipe the photo, or use the arrows.',
   photos: [
-    { src: photo1, alt: 'Memory one', caption: 'The beginning of us', date: 'Add the date' },
-    { src: photo2, alt: 'Memory two', caption: 'That day we could not stop laughing', date: 'Add the date' },
-    { src: photo3, alt: 'Memory three', caption: 'You, looking like that', date: 'Add the date' },
-    { src: photo4, alt: 'Memory four', caption: 'One I replay often', date: 'Add the date' },
+    { src: memoryPhoto1, alt: 'A mirror photo in a pink top and black skirt', caption: 'One of my favorite looks', date: 'Add the date' },
+    { src: memoryPhoto2, alt: 'A close moment together, holding hands', caption: 'The little moments I keep', date: 'Add the date' },
+    { src: memoryPhoto3, alt: 'A mirror selfie in a pink top', caption: 'You, looking like you', date: 'Add the date' },
+    { src: memoryPhoto4, alt: 'A couple sharing a hug at home', caption: 'A moment I want to keep', date: 'Add the date' },
+    { src: memoryPhoto5, alt: 'A photo from the night we met', caption: 'The night our story began', date: 'September 22, 2025' },
+    { src: memoryPhoto6, alt: 'A photo from your first date', caption: 'Our first date', date: 'October 17, 2026' },
   ],
-  videos: [{ src: video1, poster: videoPoster, caption: 'A moment that moves', date: 'Add the date' }],
+  videos: [
+    { src: memoryVideo1, poster: memoryVideoPoster1, caption: 'A little close to you', date: 'Add the date' },
+    { src: memoryVideo2, poster: memoryVideoPoster2, caption: 'Right here with you', date: 'Add the date' },
+    { src: memoryVideo3, poster: memoryVideoPoster3, caption: 'Us out in the sunshine', date: 'Add the date' },
+    { src: memoryVideo4, poster: memoryVideoPoster4, caption: 'One more little memory', date: 'Add the date' },
+    { src: memoryVideo5, poster: memoryVideoPoster5, caption: 'A night together', date: 'Add the date' },
+    { src: memoryVideo6, poster: memoryVideoPoster6, caption: 'Just being silly', date: 'Add the date' },
+  ],
   timelineTitle: 'How we got here',
   // `photo` is the position in the list above (0 = first). Remove it for no picture link.
   timeline: [
-    { date: 'Add the date', title: 'We met', text: 'Write where you were and what you first noticed.', photo: 0 },
-    { date: 'Add the date', title: 'Our first proper date', text: 'Write the small detail you still remember.', photo: 1 },
-    { date: 'Add the date', title: 'When I knew', text: 'Write the moment it became serious for you.', photo: 2 },
+    { date: 'September 22, 2025', title: 'WE MET', text: "It all started one beautiful night when your friend introduced us to each other. I honestly had no idea that such a simple introduction would become the beginning of something so special. I didn't know what the future had planned for us, but I'm grateful that our paths crossed that night. What started as a random introduction slowly became a connection I never expected, and eventually, someone I couldn't imagine my days without.", photo: 4 },
+    { date: 'October 17, 2026', title: 'Our first proper date', text: 'I still remember the little moments we shared that day. Being around you, talking and laughing made everything feel so special. It wasn\'t about where we went or what we did; it was simply about spending time with you. I honestly wished the moment could last a little longer.', photo: 5 },
+    { date: 'September', title: 'When I knew', text: 'I think I knew you were becoming someone special to me when I started realising how much your presence meant in my life. It wasn’t just about the conversations or the beautiful moments we shared; it was the way you made me smile without even trying. Somewhere along the way, you became more than just a girl I liked. You became someone I genuinely wanted in my future, someone worth loving, choosing and holding on to. ❤️', photo: 2 },
     { date: '1 January 2027', title: 'A new year, still us', text: 'And the next page is blank on purpose.', photo: 3 },
   ],
 }
