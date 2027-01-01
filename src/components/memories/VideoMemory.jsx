@@ -1,0 +1,26 @@
+import { useRef, useState } from 'react'
+import { Play } from 'lucide-react'
+
+export default function VideoMemory({ video }) {
+  if (!video?.src) return null
+  const ref = useRef(null)
+  const [started, setStarted] = useState(false)
+  const play = () => { setStarted(true); ref.current.play().catch(() => {}) }
+  return (
+    <figure className="mx-auto mt-14 max-w-xs rotate-1 bg-white p-3 pb-4 shadow-2xl">
+      <div className="relative">
+        <video ref={ref} src={video.src} poster={video.poster} preload="none" playsInline controls={started}
+          onPlay={() => setStarted(true)} className="block aspect-[4/5] w-full bg-wine object-cover" />
+        {!started && (
+          <button onClick={play} aria-label={`Play video: ${video.caption}`} className="absolute inset-0 grid place-items-center">
+            <span className="grid h-16 w-16 place-items-center rounded-full bg-cream/95 text-burgundy shadow-xl"><Play className="ml-1 fill-current" /></span>
+          </button>
+        )}
+      </div>
+      <figcaption className="pt-3 text-center font-hand text-wine">
+        <span className="block text-2xl">{video.caption}</span>
+        <span className="text-lg text-burgundy/70">{video.date}</span>
+      </figcaption>
+    </figure>
+  )
+}

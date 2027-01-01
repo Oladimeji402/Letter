@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/create", "destination": "/index.html" },
+    { "source": "/g/:id", "destination": "/index.html" },
+    { "source": "/edit/:id", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
