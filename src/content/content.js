@@ -113,7 +113,7 @@ export const film = {
   scenes: [
     { words: 'Before you go on...', seconds: 3.5 },
     { words: 'come and remember with me.', seconds: 3.5 },
-    { photo: 0, line: 'It started quietly.', seconds: 6 },
+    { photo: 5, line: 'It started quietly.', seconds: 6 },
     { photo: 1, line: 'Then you became my favourite noise.', seconds: 6 },
     { photo: 2, line: 'I still look twice.', seconds: 6 },
     { video: 0, line: 'If I could keep moments moving.', seconds: 7 },

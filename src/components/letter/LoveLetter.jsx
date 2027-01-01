@@ -73,7 +73,7 @@ export default function LoveLetter() {
       <button onClick={play} className="mx-auto mt-12 flex min-h-14 items-center gap-3 rounded-full bg-burgundy px-8 text-xl font-semibold text-cream shadow-2xl active:scale-95">
         <Play size={20} className="fill-current" aria-hidden /> {film.button}
       </button>
-      {film.music && <audio ref={audio} src={film.music} loop preload="auto" />}
+      {film.music && <audio ref={audio} src={film.music} loop preload="none" />}
       <AnimatePresence>{playing && <LoveFilm audio={audio} onClose={close} />}</AnimatePresence>
       <NextButton to="memories">See our memories</NextButton>
     </section>
